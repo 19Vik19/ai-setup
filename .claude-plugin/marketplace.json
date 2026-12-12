@@ -1,0 +1,39 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-setup",
+  "description": "Vik's AI setup: pinned plugins, reviewed updates.",
+  "owner": {
+    "name": "19Vik19",
+    "url": "https://github.com/19Vik19"
+  },
+  "plugins": [
+    {
+      "name": "ponytail",
+      "description": "Lazy senior dev mode: YAGNI, stdlib first, shortest working diff.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "sha": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
+      }
+    },
+    {
+      "name": "mattpocock-skills",
+      "description": "Matt Pocock: grilling, TDD, code review, domain modelling.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/mattpocock/skills.git",
+        "sha": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
+      }
+    },
+    {
+      "name": "ecc",
+      "description": "Everything Claude Code: agents, skills, hooks, commands (very large).",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/affaan-m/ECC.git",
+        "sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+      },
+      "strict": false
+    }
+  ]
+}

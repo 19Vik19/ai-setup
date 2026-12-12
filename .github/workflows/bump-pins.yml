@@ -1,0 +1,27 @@
+name: Bump plugin pins
+on:
+  schedule: [{ cron: "0 6 * * 1" }] # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changes="$(scripts/bump-pins.sh)"
+          [ -n "$changes" ] || { echo "All pins current."; exit 0; }
+          body="Upstream changed. Read the diffs, then merge:"$'\n\n'"$changes"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c bump-pins
+          git commit -am "Bump plugin pins"
+          git push -f origin bump-pins
+          gh pr create --head bump-pins --title "Bump plugin pins" --body "$body" \
+            || gh pr edit bump-pins --body "$body"
