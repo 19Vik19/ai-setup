@@ -10,17 +10,14 @@ Claude-Code-Marketplace mit festgepinnten Plugins. Wird pro Projekt als Local In
 
 ## In einem Projekt nutzen
 
-Im Projektordner:
+Im Projektordner, Plugins als Argumente:
 
 ```bash
-claude plugin marketplace add 19Vik19/ai-setup --scope local
+bash <(curl -fsSL https://raw.githubusercontent.com/19Vik19/ai-setup/main/install.sh) ponytail mattpocock-skills
 ```
 
-```bash
-f=.claude/settings.local.json; jq '.extraKnownMarketplaces["ai-setup"].autoUpdate = true' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-```
-
-Dann in Claude Code `/plugin` öffnen, Plugins auswählen, Scope **local** wählen. Alles landet in `.claude/settings.local.json` (nicht committen).
+Ohne Argumente wird nur der Marketplace angemeldet; Plugins dann in `/plugin` auswählen, Scope **local**.
+Alles landet in `.claude/settings.local.json` (nicht committen). Mehrfach ausführen ist ungefährlich.
 
 ## Updates
 
