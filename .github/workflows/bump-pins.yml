@@ -1,6 +1,6 @@
 name: Bump plugin pins
 on:
-  schedule: [{ cron: "0 6 * * 1" }] # Mondays 06:00 UTC
+  schedule: [{ cron: "0 6 1 * *" }] # 1st of each month, 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -15,13 +15,15 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          changes="$(scripts/bump-pins.sh)"
-          [ -n "$changes" ] || { echo "All pins current."; exit 0; }
-          body="Upstream changed. Read the diffs, then merge:"$'\n\n'"$changes"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c bump-pins
-          git commit -am "Bump plugin pins"
-          git push -f origin bump-pins
-          gh pr create --head bump-pins --title "Bump plugin pins" --body "$body" \
-            || gh pr edit bump-pins --body "$body"
+          for name in $(jq -r '.plugins[] | select(.source.sha) | .name' .claude-plugin/marketplace.json); do
+            git switch -q -C "bump/$name" "$GITHUB_SHA"
+            changes="$(scripts/bump-pins.sh "$name")"
+            [ -n "$changes" ] || { echo "$name: pin current"; continue; }
+            git commit -qam "Bump $name pin"
+            git push -qf origin "bump/$name"
+            body="Upstream changed. Read the diff, then merge or close:"$'\n\n'"$changes"
+            gh pr create --head "bump/$name" --title "Bump $name" --body "$body" \
+              || gh pr edit "bump/$name" --body "$body"
+          done

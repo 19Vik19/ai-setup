@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Moves every pinned plugin in marketplace.json to its upstream HEAD.
+# Usage: bump-pins.sh [plugin]
+# Moves the pinned plugin (or every pinned plugin) in marketplace.json to its upstream HEAD.
 # Prints one markdown line with a compare link per changed plugin (empty output = nothing changed).
 set -euo pipefail
 f="$(cd "$(dirname "$0")/.." && pwd)/.claude-plugin/marketplace.json"
 
-jq -r '.plugins[] | select(.source.sha) | [.name, .source.url, .source.sha] | @tsv' "$f" |
+jq -r --arg only "${1:-}" '.plugins[] | select(.source.sha and ($only == "" or .name == $only)) | [.name, .source.url, .source.sha] | @tsv' "$f" |
   while IFS=$'\t' read -r name url old; do
     new="$(git ls-remote "$url" HEAD | cut -f1)"
     [ -n "$new" ] || { echo "no HEAD for $url" >&2; exit 1; }
