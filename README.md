@@ -6,6 +6,8 @@ Claude-Code-Marketplace mit festgepinnten Plugins. Wird pro Projekt als Local In
 |---|---|
 | `ponytail` | DietrichGebert/ponytail |
 | `mattpocock-skills` | mattpocock/skills |
+| `impeccable` | pbakaus/impeccable (Hooks laden einmalig ein Binary nach `~/.impeccable`) |
+| `unslop` | heydamir/unslop |
 | `ecc` | affaan-m/ECC (sehr groß, nur bei Bedarf) |
 
 ## In einem Projekt nutzen
