@@ -1,31 +1,31 @@
 # ai-setup
 
-Claude-Code-Marketplace mit festgepinnten Plugins. Wird pro Projekt als Local Install genutzt, ändert nichts global.
+Claude Code marketplace with pinned plugins. Used per project as a Local Install; changes nothing globally.
 
-| Plugin | Quelle |
+| Plugin | Source |
 |---|---|
 | `ponytail` | DietrichGebert/ponytail |
 | `mattpocock-skills` | mattpocock/skills |
-| `impeccable` | pbakaus/impeccable (Hooks laden einmalig ein Binary nach `~/.impeccable`) |
+| `impeccable` | pbakaus/impeccable (hooks download a binary to `~/.impeccable` once) |
 | `unslop` | heydamir/unslop |
-| `ecc` | affaan-m/ECC (sehr groß, nur bei Bedarf) |
+| `ecc` | affaan-m/ECC (very large, only when needed) |
 
-## In einem Projekt nutzen
+## Use in a project
 
-Im Projektordner, Plugins als Argumente:
+In the project folder, with plugins as arguments:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/19Vik19/ai-setup/main/install.sh) ponytail mattpocock-skills
 ```
 
-Ohne Argumente wird nur der Marketplace angemeldet; Plugins dann in `/plugin` auswählen, Scope **local**.
-Alles landet in `.claude/settings.local.json` (nicht committen). Mehrfach ausführen ist ungefährlich.
+Without arguments, only the marketplace is registered; then pick plugins in `/plugin`, scope **local**.
+Everything goes into `.claude/settings.local.json` (do not commit it). Safe to run more than once.
 
 ## Updates
 
-1. Am 1. jedes Monats öffnet die Action `Bump plugin pins` einen PR pro Plugin, dessen Upstream sich geändert hat, mit Diff-Link.
-2. Diff lesen. Gut: mergen. Nicht gut: PR schließen, nächsten Monat kommt der neue Stand.
-3. Gemergte Pins zieht Claude Code automatisch (einige Minuten nach der ersten Nachricht einer Session), aktiv ab dem nächsten Start.
-   Sofort: `claude plugin update <plugin>@ai-setup --scope local`
+1. On the 1st of each month, the `Bump plugin pins` action opens one PR per plugin whose upstream has changed, with a diff link.
+2. Read the diff. Good: merge. Not good: close the PR; next month brings the latest state.
+3. Claude Code pulls merged pins automatically (a few minutes after the first message of a session); they take effect from the next start.
+   Immediately: `claude plugin update <plugin>@ai-setup --scope local`
 
-Begriffe: [CONTEXT.md](CONTEXT.md).
+Terms: [CONTEXT.md](CONTEXT.md).
