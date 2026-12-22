@@ -26,6 +26,25 @@
       }
     },
     {
+      "name": "impeccable",
+      "description": "Frontend design vocabulary: polish, audit, critique and more, plus anti-pattern checks via hooks.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin",
+        "sha": "e5dff61ece40654c2c8e7eb0b8149eab3c3b25f7"
+      }
+    },
+    {
+      "name": "unslop",
+      "description": "Turns AI-looking UI into a designed interface: audit, direction, then pass-by-pass fixes.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/heydamir/unslop.git",
+        "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
+      }
+    },
+    {
       "name": "ecc",
       "description": "Everything Claude Code: agents, skills, hooks, commands (very large).",
       "source": {
